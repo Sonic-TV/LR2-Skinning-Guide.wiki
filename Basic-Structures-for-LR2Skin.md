@@ -53,3 +53,20 @@ This file is plain text on its own, but dedicated programs generate the files an
 
 Related links: [#LR2FONT](https://right-stick.sub.jp/lr2skinhelp/lr2font.html#lr2font) [#SRC_TEXT](https://right-stick.sub.jp/lr2skinhelp/hanyou.html#src_text)
 
+## Relationships Between Files
+
+Elements marked in round brackets are conditioned.
+
+```
+Your Decoders   --------->    Images / Videos
+      ↑                       ↑             ↑
+      |                       |             |
+      |                       |             |
+      ↓                       ↓             ↓
+     LR2        ---------> LR2skin ----> (CSVs)
+      ↑                       ↑             ↑
+      |                       |             |
+      |                       |             |
+      ↓                       ↓             ↓
+  Your Fonts    --------->    [[[[LR2Font]]]]    ---->   Image Fonts
+```
