@@ -1,0 +1,2 @@
+This is a detailed guide/document covering everything about LR2 skinning, based on LR2SkinHELP at https://right-stick.sub.jp/lr2skinhelp.html.  
+English translations by SonicTV. Contributions to the wiki are always welcome.
