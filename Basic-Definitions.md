@@ -40,5 +40,30 @@ And now, these images will be usable within the skin as declared by `#IMAGE`.
 > and the fifth image, which is `button.png`, should be `4`.  
 > <img width="258" height="31" alt="image" src="https://github.com/user-attachments/assets/fde00fa9-91bb-49a9-951f-0718d82186a8" />
 
+Use **relative paths** for images—reference to the existing skins for writing file paths.
+This applies to all elements your LR2Skin uses, excluding the LR2Font file, which uses relative paths from the **LR2Font** file.
+Usually, all skins utilise the `LR2files/Theme` folder, but you can specify the files and folders anywhere you want.
+
+### Declaration of CONTINUE on #IMAGE definitions
+
+The file with the same image number will be loaded from 1 scene before if `CONTINUE` is written in the file path after the `#IMAGE`.
+<img width="257" height="17" alt="image" src="https://github.com/user-attachments/assets/59f87b60-4988-4491-a3eb-b5d3896e9ad9" />
+
+## #SRC_IMAGE
+
+We'll cut out the "TEST" text inside the `image.png` for explanation.
+
+<img width="897" height="33" alt="image" src="https://github.com/user-attachments/assets/3a7824ee-aa4e-4226-98e8-76cffd87e560" />. 
+
+And now we'll explain the parameters one by one.
 
 
+Parameter | Description
+-- | --
+(NULL) | Usually `0`, but sometimes this column will become `index` for some elements. Check [here](https://right-stick.sub.jp/lr2skinhelp/tokusyu.html) for usages.
+gr | #IMAGEで定義した画像/動画の『この定義で使用するファイルの記述順番号』を指定します。ここでは一番最初に登録したimage.pngを使うので0。[特殊gr番号]100：STAGEFILE101：BACKBMP102：BANNER105：スキンセレクト時のサムネ110：黒1ドット111：白1ドット※試したことはありませんが、おそらく100個までしか使えないという事だと思います。
+xywh | SRC画像内の切り出し座標を指定します。指定範囲は右図参照。画像編集ソフトで範囲選択するとどこかに座標が出るはずなのでその値を入力します。The game will capture the entire image of `SRC` if `w` and `h` is `-1`. This way, you don't need to specify dimensions for background images. (For specific uses, `w` and `h` could become `-1` individually.) **Both values for `x` and `y` can NOT be negative.** **For Video files, `w` and `h` are locked on `-1` (unable to cut out).**
+div_x div_y | 画像パーツの横方向と縦方向の分割数を指定します。div分割アニメーションやNUMBER定義、ボタン定義や一部の特殊定義で使います。例えばここでdiv_x=4にすると横に4分割され、T→E→S→Tの4コマアニメーションになります。この時のDSTのwhは分割後の値を指定します。このパーツはアニメーションさせないのでdiv_x div_y共に1。関連リンク：div_x・div_yパラメータ
+cycle | div分割アニメーションの再生周期をms単位で指定します。1周に掛かる時間を決めるので再生速度がこれで決まります。上記の横4分割を例に取ると、cycle=2000で1文字500msずつ表示され、計2000msで1周し最初のTに戻って以降繰り返しとなります。ここでは0。※div分割アニメーションは基本的に停止させることが出来ません。
+timer | div分割アニメーション（cycle値）の動作開始timerを指定します。利用可能なtimer値はスキン関連ドキュメント内timer.txt参照。※リズムタイマー以外で使うことはあまりないと思います。
+op1～3 | Cannot be used. (Unimplemented in original LR2)
