@@ -46,7 +46,7 @@ Usually, all skins utilise the `LR2files/Theme` folder, but you can specify the 
 
 ### Declaration of CONTINUE on #IMAGE definitions
 
-The file with the same image number will be loaded from 1 scene before if `CONTINUE` is written in the file path after the `#IMAGE`.
+The file with the same image number will be loaded from the previous scene if `CONTINUE` is written in the file path after the `#IMAGE`.
 <img width="257" height="17" alt="image" src="https://github.com/user-attachments/assets/59f87b60-4988-4491-a3eb-b5d3896e9ad9" />
 
 ## #SRC_IMAGE
@@ -62,8 +62,8 @@ Parameter | Description
 -- | --
 (NULL) | Usually `0`, but sometimes this column will become `index` for some elements. Check [here](https://right-stick.sub.jp/lr2skinhelp/tokusyu.html) for usages.
 gr | Specify which `#IMAGE` is used via numbering. As we use `image.png` in the code above, this value should be `0`.<br/>Special `gr` numbers: `100: STAGEFILE` `101: BACKBMP` `102: BANNER` `105: Skin Select Thumbnail` `110/111: Black / White 1x1dot`
-xywh | SRC画像内の切り出し座標を指定します。指定範囲は右図参照。画像編集ソフトで範囲選択するとどこかに座標が出るはずなのでその値を入力します。<br/>The game will capture the entire image of `SRC` if `w` and `h` is `-1`. This way, you don't need to specify dimensions for background images. (For specific uses, `w` and `h` could become `-1` individually.) <br/>**Both values for `x` and `y` can NOT be negative.** **For Video files, `w` and `h` are locked on `-1` (unable to cut out).**
-div_x div_y | 画像パーツの横方向と縦方向の分割数を指定します。div分割アニメーションやNUMBER定義、ボタン定義や一部の特殊定義で使います。例えばここでdiv_x=4にすると横に4分割され、T→E→S→Tの4コマアニメーションになります。この時のDSTのwhは分割後の値を指定します。このパーツはアニメーションさせないのでdiv_x div_y共に1。関連リンク：div_x・div_yパラメータ
-cycle | div分割アニメーションの再生周期をms単位で指定します。1周に掛かる時間を決めるので再生速度がこれで決まります。上記の横4分割を例に取ると、cycle=2000で1文字500msずつ表示され、計2000msで1周し最初のTに戻って以降繰り返しとなります。ここでは0。※div分割アニメーションは基本的に停止させることが出来ません。
-timer | div分割アニメーション（cycle値）の動作開始timerを指定します。利用可能なtimer値はスキン関連ドキュメント内timer.txt参照。※リズムタイマー以外で使うことはあまりないと思います。
+xywh | Determine the position and area for cutting out the image specified in pixels. <br/><img width="250" height="148" alt="image" src="https://github.com/user-attachments/assets/4ecfdc4a-c3bf-460a-972e-2b6335898a5a" /><br/>Please refer to the image above to understand what each value signifies. <br/>The game will capture the entire image of `SRC` if `w` and `h` are `-1`. This way, you don't need to specify dimensions for background images. (For specific uses, `w` and `h` could become `-1` individually.) <br/>**Both values for `x` and `y` can NOT be negative.** **For Video files, `w` and `h` are locked on `-1` (unable to cut out).**
+div_x / div_y | Determines the image divisions horizontally and vertically. This is used by `NUMBER` and `BUTTON` definitions, as well as some of the special ones.<br/>If you want to animate your parts, for example, this "TEST" text into a 4-frame animation, set the `div_x` to `4`. Notice that the `w` in `#DST_IMAGE` should already be divided.<br/>If the parts do not need to be animated, both of the values should be `1`.<br/>Related Links: [`div_x`・`div_y` Parameters](https://right-stick.sub.jp/lr2skinhelp/specification.html#div)
+cycle | Determines the playback speed of the image animation. `0` if this part is not animated. Enter the value in milliseconds, otherwise. The smaller the value, the faster the animation plays.<br/>You **cannot** stop the animation once it's animated.<br/>**The value should be `1000` if you're doing a beat-sync animation where the animation cycles with each crochet in music. `2000` if a minim, and `500` if a quaver.**
+timer | Determines the timer that triggers the animation to start. (Normally, this is only used when doing beat-sync animations where `timer = 140`.
 op1～3 | Cannot be used. (Unimplemented in original LR2)
