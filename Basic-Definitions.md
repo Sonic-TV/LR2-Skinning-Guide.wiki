@@ -62,8 +62,24 @@ Parameter | Description
 -- | --
 (NULL) | Usually `0`, but sometimes this column will become `index` for some elements. Check [here](https://right-stick.sub.jp/lr2skinhelp/tokusyu.html) for usages.
 gr | Specify which `#IMAGE` is used via numbering. As we use `image.png` in the code above, this value should be `0`.<br/>Special `gr` numbers: `100: STAGEFILE` `101: BACKBMP` `102: BANNER` `105: Skin Select Thumbnail` `110/111: Black / White 1x1dot`
-xywh | Determine the position and area for cutting out the image specified in pixels. <br/><img width="250" height="148" alt="image" src="https://github.com/user-attachments/assets/4ecfdc4a-c3bf-460a-972e-2b6335898a5a" /><br/>Please refer to the image above to understand what each value signifies. <br/>The game will capture the entire image of `SRC` if `w` and `h` are `-1`. This way, you don't need to specify dimensions for background images. (For specific uses, `w` and `h` could become `-1` individually.) <br/>**Both values for `x` and `y` can NOT be negative.** **For Video files, `w` and `h` are locked on `-1` (unable to cut out).**
-div_x / div_y | Determines the image divisions horizontally and vertically. This is used by `NUMBER` and `BUTTON` definitions, as well as some of the special ones.<br/>If you want to animate your parts, for example, this "TEST" text into a 4-frame animation, set the `div_x` to `4`. Notice that the `w` in `#DST_IMAGE` should already be divided.<br/>If the parts do not need to be animated, both of the values should be `1`.<br/>Related Links: [`div_x`・`div_y` Parameters](https://right-stick.sub.jp/lr2skinhelp/specification.html#div)
+xywh | Determine the position and area for cutting out the image specified in pixels. <br/><img width="250" height="148" alt="image" src="https://github.com/user-attachments/assets/4ecfdc4a-c3bf-460a-972e-2b6335898a5a" /><br/>Please refer to the image above to understand what each value signifies. <br/><br/>The game will capture the entire image of `SRC` if `w` and `h` are `-1`. This way, you don't need to specify dimensions for background images. (For specific uses, `w` and `h` could become `-1` individually.) <br/>**Both values for `x` and `y` can NOT be negative.** **For Video files, `w` and `h` are locked on `-1` (unable to cut out).**
+div_x / div_y | Determines the image divisions horizontally and vertically. This is used by `NUMBER` and `BUTTON` definitions, as well as some of the special ones.<br/>If you want to animate your parts, for example, this "TEST" text into a 4-frame animation, set the `div_x` to `4`. Notice that the `w` in `#DST_IMAGE` should already be divided.<br/>If the parts do not need to be animated, both of the values should be `1`.<br/>Related Links: [`div_x・div_y` Parameters](https://right-stick.sub.jp/lr2skinhelp/specification.html#div)
 cycle | Determines the playback speed of the image animation. `0` if this part is not animated. Enter the value in milliseconds, otherwise. The smaller the value, the faster the animation plays.<br/>You **cannot** stop the animation once it's animated.<br/>**The value should be `1000` if you're doing a beat-sync animation where the animation cycles with each crochet in music. `2000` if per minim, and `500` if per quaver.**
 timer | Determines the timer that triggers the animation to start. (Normally, this is only used when doing beat-sync animations where `timer = 140`.
-op1～3 | Cannot be used. (Unimplemented in original LR2)
+op1～3 | Cannot be used. (Reserved but unimplemented in original LR2)
+
+Now, onto the `#DST_IMAGE` section,
+Parameter | Description
+-- | --
+(NULL) | Sane as `SRC`. Usually `0`.
+time | Determines how long the sprite executes actions after the specified `timer` is activated. At least make two lines after `#DST_IMAGE` is declared if you wish to animate the sprite.<br/>Write `0` if you want the sprite to appear immediately after the timer is activated.
+xywh | Same as `#SRC_IMAGE` but for the game.<br/><img width="300" height="185" alt="image" src="https://github.com/user-attachments/assets/2c716321-6507-4090-81bc-584256a16bc5" /><br/>Please refer to the image above to understand what each value signifies.<br/><br/>The `x` and `y` value could be negative unlike `SRC`, and you can animate something moving from outside of the canvas.<br/>If you want to animate something that moves from the right side or the bottom side of the screen, confirm your LR2's canvas size and make your `x` or `y` value greater than the canvas size.<br/>If `w` and `h` are negative, the sprite will not flip, either horizontally or vertically. Instead, the `x` and `y` position would be the downright side of the sprite when both `w` and `h` are negative.<br/>If the `w` and `h` do not equal the value specified in `SRC`, the game will scale the sprite automatically using point sampling. Set `filter` to 1 to use bilinear filtering if needed.
+acc | Determines how the sprite animates.<br/>`0: Normal` `1: Acceleration` `2: Deceleration` `3: Non-continuous (Not used)`<br/>The game cannot stop the animation when executing the CSV code.
+a | Transparency. Max value: `255`. **Set `blend` to values other than `0` for the effect.
+rgb | Set colours for the sprite. All of the values should be `255` if you do not wish to change colours. Otherwise, enter the desired value.<br/>*Trick: You can use a white square (`gr=111`) and enter the desired RGB value for plain-coloured squares.
+
+
+
+
+
+
