@@ -72,16 +72,20 @@ Now, onto the `#DST_IMAGE` section,
 Parameter | Description
 -- | --
 (NULL) | Sane as `SRC`. Usually `0`.
-time | Determines how long the sprite executes actions after the specified `timer` is activated. At least make two lines after `#DST_IMAGE` is declared if you wish to animate the sprite.<br/>Write `0` if you want the sprite to appear immediately after the timer is activated.
+time | Determines how long the sprite animates after the specified `timer` is activated. At least make two lines after `#DST_IMAGE` is declared if you wish to animate the sprite.<br/>Write `0` if you want the sprite to appear immediately after the timer is activated.
 xywh | Same as `#SRC_IMAGE` but for the game.<br/><img width="300" height="185" alt="image" src="https://github.com/user-attachments/assets/2c716321-6507-4090-81bc-584256a16bc5" /><br/>Please refer to the image above to understand what each value signifies.<br/><br/>The `x` and `y` value could be negative unlike `SRC`, and you can animate something moving from outside of the canvas.<br/>If you want to animate something that moves from the right side or the bottom side of the screen, confirm your LR2's canvas size and make your `x` or `y` value greater than the canvas size.<br/>If `w` and `h` are negative, the sprite will not flip, either horizontally or vertically. Instead, the `x` and `y` position would be the downright side of the sprite when both `w` and `h` are negative.<br/>If the `w` and `h` do not equal the value specified in `SRC`, the game will scale the sprite automatically using point sampling. Set `filter` to 1 to use bilinear filtering if needed.
 acc | Determines how the sprite animates.<br/>`0: Normal` `1: Acceleration` `2: Deceleration` `3: Non-continuous (Not used)`<br/>The game cannot stop the animation when executing the CSV code.
 a | Transparency. Max value: `255`. **Set `blend` to values other than `0` for the effect.**
 rgb | Set colours for the sprite. All of the values should be `255` if you do not wish to change colours. Otherwise, enter the desired value.<br/>*Trick: You can use a white square (`gr=111`) and enter the desired RGB value for plain-coloured squares.*
 blend | Blending mode for the image.<br/>`0: None` `1: Alpha` `2: Add` `3: Subtract` `4: Multiply`<br/>`6: XOR` `9: Multiply by Inverted Colour Values` `10: Inversion` `11: Multiply with Alpha Channel`<br/>*Tips: Always use `1` for the blending mode when doing fade in / out animations. `0` will **ignore** the transparency value.*
 filter | ON / OFF switch for bilinear filter. But there would be problems in some of the elements. Check [here](https://right-stick.sub.jp/lr2skinhelp/specification.html#filter) for details. Set `1` for ON, otherwise `0`.
-angle | Determines how many degrees the element rotates. The anchor point is determined by `center`. `360` = 1 revolution.
-center | Determines the anchor point when rotating. Both `5` or `0` would set the point to the center, other values follow the calculator layout.
-loop | この画像パーツにおける全DST定義行の動作が終わった時の「繰り返す時間」を指定します。ちょっとややこしいので具体例を。適当なflash作ってみましたが再生ボタンとか入れてないので、最初から再生させたい場合はページごとリロードして下さい。timeによって透明度だけが変化する全2行のDST定義があったとします。<br/><img width="769" height="49" alt="image" src="https://github.com/user-attachments/assets/bbc9539a-c6b6-476b-997f-269e3d881353" />
+angle | Determines how many degrees the sprite rotates. The anchor point is determined by `center`. `360` = 1 revolution.
+center | Determines the anchor point when rotating. Both `5` and `0` set the point to the center, other values follow the calculator layout.
+loop | Determines the loop point of the sprite. We'll use this code for examples.<br/><img width="769" height="49" alt="image" src="https://github.com/user-attachments/assets/bbc9539a-c6b6-476b-997f-269e3d881353" /><br/>When the value is set to `1000`, the sprite will stay static after the fading in.<br/>When the value is set to `0`, the fade-in animation will be looped.<br/>When the value is set to `500`, The sprite will first execute a 1-second fade-in animation, followed by a looped 0.5-second fade-in animation, starting from a semi-transparent state.<br/>When the value is set to `-1`, the sprite will disappear immediately when the animation's done.<br/>Check [here](https://right-stick.sub.jp/lr2skinhelp/loop.png) for graphical explanations (in Japanese).
+timer | Think about this as a "trigger". This acts as a conditional trigger for most elements across the game.<br/>For example, if you wish to let a particular element only display when you get a "FULL COMBO" when playing in non-battle mode, set the `timer` value to `48`. The sprite will either appear or animate when you get a "FULL COMBO", as stated in `#DST_XXX` lines.
+
+
+
 
 
 
