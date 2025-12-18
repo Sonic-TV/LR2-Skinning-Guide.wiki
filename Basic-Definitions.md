@@ -68,7 +68,7 @@ cycle | Determines the playback speed of the image animation. `0` if this part i
 timer | Determines the timer that triggers the animation to start. (Normally, this is only used when doing beat-sync animations where `timer = 140`.
 op1～3 | Cannot be used. (Reserved but unimplemented in original LR2)
 
-Now, onto the `#DST_IMAGE` section,
+Now, onto the `#DST_IMAGE` section.
 Parameter | Description
 -- | --
 (NULL) | Sane as `SRC`. Usually `0`.
@@ -83,12 +83,55 @@ angle | Determines how many degrees the sprite rotates. The anchor point is dete
 center | Determines the anchor point when rotating. Both `5` and `0` set the point to the center, other values follow the calculator layout.
 loop | Determines the loop point of the sprite. We'll use this code for examples.<br/><img width="769" height="49" alt="image" src="https://github.com/user-attachments/assets/bbc9539a-c6b6-476b-997f-269e3d881353" /><br/>When the value is set to `1000`, the sprite will stay static after the fading in.<br/>When the value is set to `0`, the fade-in animation will be looped.<br/>When the value is set to `500`, The sprite will first execute a 1-second fade-in animation, followed by a looped 0.5-second fade-in animation, starting from a semi-transparent state.<br/>When the value is set to `-1`, the sprite will disappear immediately when the animation's done.<br/>Check [here](https://right-stick.sub.jp/lr2skinhelp/loop.png) for graphical explanations (in Japanese).
 timer | Think about this as a "trigger". This acts as a conditional trigger for most elements across the game.<br/>For example, if you wish to let a particular element only display when you get a "FULL COMBO" when playing in non-battle mode, set the `timer` value to `48`. The sprite will either appear or animate when you get a "FULL COMBO", as stated in `#DST_XXX` lines.
+op1～3 | Another trigger. Enter the desired condition value in the `op1-3` fields. If entering multiple values, all of them must be fulfilled to make the element appear or animate as stated in `DST`s. <br/>Use `!x` or `-x` for "NOT" condition.<br/>Each condition value shall only declare once.<br/><br/>Related Links: [#IF(#ELSEIF・#ELSE・#ENDIF)](https://right-stick.sub.jp/lr2skinhelp/kakutyou.html#if)
+op4 | For the spinning turntable icon inside the gameplay field. `1` = Left side, `2` = Right side, `0` = Do not rotate.
 
+It'll look like this after both `#SRC` and `#DST` codes are completed.
+<img width="1304" height="65" alt="image" src="https://github.com/user-attachments/assets/fcf381eb-752e-4262-965e-ffc44555a051" />
 
+## Layering
+The elements declared later in the code will cover those declared earlier.
 
+### #IMAGE Template
+```
+//SRC定義,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
+#SRC_IMAGE,0,0,0,0,0,0,1,1,0,0
+//DST定義,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_IMAGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_IMAGE,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+```
 
+## Animation Samples
 
+### None
+<img width="1177" height="76" alt="image" src="https://github.com/user-attachments/assets/15b856e8-7916-438c-af45-b5fe7261f505" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/d63bc31c-e36c-4c69-86bd-5c6eeaddd5e4" />
 
+### Moving Coordinates
+<img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/2ed30482-d027-469a-be45-4a04289961cc" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/14123ea2-4774-4796-97ff-9d80881e2f5f" />
 
+### Changing Colours
+<img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/f86989ae-26fa-4113-9082-6d01acc62141" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/c1d7b1ad-d0b6-4328-b5ae-3dbe797544be" />
 
+### Rotating / Spinning
+<img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/15e39a4b-06eb-4a7f-bed7-70eec32770d6" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/25c6daea-3657-4b2c-8f3c-5f720c8babbd" />
 
+### Fading In / Out
+<img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/4d2101cf-09e8-451c-944b-6069804335f6" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/338b1316-6c7b-40da-b4ae-53a9ab191e15" />
+
+### Accelerating / Decelerating
+<img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/284f8035-a489-41f7-a31d-f4076747030c" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/002d2b0c-65bf-4b5e-9c4d-3c93f652b5fe" />
+
+### Scaling Up / Down
+<img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/6aa7b523-1f4c-4cd7-8893-fdb00331bc33" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/8002f030-89de-46a9-97f8-8af27a919e9b" />
+
+### Non-Continuous
+Make the element move in 1ms for the effect, as the game does not recognise the value when `acc = 2`.
+<img width="1177" height="226" alt="image" src="https://github.com/user-attachments/assets/38649b77-3ae0-4db5-86ab-7a6375abc080" />
+<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/f40517af-0841-4626-af00-fa629a0fb8e1" />
