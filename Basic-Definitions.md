@@ -49,7 +49,7 @@ Usually, all skins utilise the `LR2files/Theme` folder, but you can specify the 
 The file with the same image number will be loaded from the previous scene if `CONTINUE` is written in the file path after the `#IMAGE`.
 <img width="257" height="17" alt="image" src="https://github.com/user-attachments/assets/59f87b60-4988-4491-a3eb-b5d3896e9ad9" />
 
-## #SRC_IMAGE
+## #SRC_IMAGE and #DST_IMAGE
 
 We'll cut out the "TEST" text inside the `image.png` for explanation.
 
