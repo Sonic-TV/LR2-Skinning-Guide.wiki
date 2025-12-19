@@ -107,31 +107,31 @@ The elements declared later in the code will cover those declared earlier.
 <img width="1177" height="76" alt="image" src="https://github.com/user-attachments/assets/15b856e8-7916-438c-af45-b5fe7261f505" />
 <img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/d63bc31c-e36c-4c69-86bd-5c6eeaddd5e4" />
 
-### Moving Coordinates
+### Coordinate Movements
 <img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/2ed30482-d027-469a-be45-4a04289961cc" />
-<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/14123ea2-4774-4796-97ff-9d80881e2f5f" />
+<img src="https://right-stick.sub.jp/lr2skinhelp/motion_move_x.gif">
 
-### Changing Colours
+### Colour Modifications
 <img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/f86989ae-26fa-4113-9082-6d01acc62141" />
-<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/c1d7b1ad-d0b6-4328-b5ae-3dbe797544be" />
+<img src="https://right-stick.sub.jp/lr2skinhelp/motion_color.gif">
 
 ### Rotating / Spinning
 <img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/15e39a4b-06eb-4a7f-bed7-70eec32770d6" />
-<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/25c6daea-3657-4b2c-8f3c-5f720c8babbd" />
+<img src="https://right-stick.sub.jp/lr2skinhelp/motion_angle.gif")>
 
 ### Fading In / Out
 <img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/4d2101cf-09e8-451c-944b-6069804335f6" />
-<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/338b1316-6c7b-40da-b4ae-53a9ab191e15" />
+<img src="https://right-stick.sub.jp/lr2skinhelp/motion_alpha.gif">
 
 ### Accelerating / Decelerating
 <img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/284f8035-a489-41f7-a31d-f4076747030c" />
-<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/002d2b0c-65bf-4b5e-9c4d-3c93f652b5fe" />
+<img src="https://right-stick.sub.jp/lr2skinhelp/motion_acc.gif">
 
 ### Scaling Up / Down
 <img width="1177" height="91" alt="image" src="https://github.com/user-attachments/assets/6aa7b523-1f4c-4cd7-8893-fdb00331bc33" />
-<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/8002f030-89de-46a9-97f8-8af27a919e9b" />
+<img src="https://right-stick.sub.jp/lr2skinhelp/motion_wh.gif">
 
 ### Non-Continuous
 Make the element move in 1ms for the effect, as the game does not recognise the value when `acc = 2`.
 <img width="1177" height="226" alt="image" src="https://github.com/user-attachments/assets/38649b77-3ae0-4db5-86ab-7a6375abc080" />
-<img width="240" height="120" alt="image" src="https://github.com/user-attachments/assets/f40517af-0841-4626-af00-fa629a0fb8e1" />
+<img src="https://right-stick.sub.jp/lr2skinhelp/motion_non_interpolation.gif">
