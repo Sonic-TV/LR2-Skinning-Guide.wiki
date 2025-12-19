@@ -92,7 +92,7 @@ It'll look like this after both `#SRC` and `#DST` codes are completed.
 ## Layering
 The elements declared later in the code will cover those declared earlier.
 
-### #IMAGE Template
+## #IMAGE Template
 ```
 //SRC定義,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer
 #SRC_IMAGE,0,0,0,0,0,0,1,1,0,0
