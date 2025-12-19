@@ -11,9 +11,12 @@ Parameter | Description
 (NULL) | Make it `0`. Useless in numbers.
 gr | Enter the desired value as stated in `#IMAGE`.
 xywh | Same as `#IMAGE`, but please enter the dimensions for **all of the numbers**, `div_x / div_y` will handle the rest.
-div_x and div_y | **Please make sure that the multiplication of these two values can be divided by either 10, 11 or 24.**<br>Make the number set as follows to suit different divisors.<br>`10: 0123456789` `11: 01234567890` `24: 01234567890+01234567890-`<br>The farmost `0` is for leading zeroes. You can also omit the leading zero when setting the divisor to `24` by removing the zeroes before the `+` and `-`, and it will look like `0123456789 +0123456789 -`.<br><br>*Tips: You might need to make 2 lines of numbers when the `div_x · div_y = 24`.*<br>*If `div_x · div_y = 10 or 11 or 24 · z`, animations would be executed first.*
+div_x<br>div_y | **Please make sure that the multiplication of these two values can be divided by either 10, 11 or 24.**<br>Make the number set as follows to suit different divisors.<br>`10: 0123456789` `11: 01234567890` `24: 01234567890+01234567890-`<br>The farmost `0` is for leading zeroes. You can also omit the leading zero when setting the divisor to `24` by removing the zeroes before the `+` and `-`, and it will look like `0123456789 +0123456789 -`.<br><br>*Tips: You might need to make 2 lines of numbers when the `div_x · div_y = 24`.*<br>*If `div_x · div_y = 10 or 11 or 24 · z`, animations would be executed first.*
 cycle | Same as `#SRC_IMAGE`.
 timer | Trigger for when the element animates.
+num | Determines which type of number to display. Check [here](https://right-stick.sub.jp/lr2skinhelp/number.html) for types.
+
+
 
 
 
