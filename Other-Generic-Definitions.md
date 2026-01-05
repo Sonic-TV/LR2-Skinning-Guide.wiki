@@ -26,7 +26,7 @@ The `w` and `h` values in `#DST_NUMBER` are for single digit, and the values wil
 Notice that the extra zeroes are considered (shown in semi-transparent).
 It's recommended to check this image first before you make the numbers, especially if you want to include extra zeroes.
 
-Related Links: [Different "num" types in specific scenes](https://right-stick.sub.jp/lr2skinhelp/specification.html#dynamic_option) [Reminders when "align" in "num" = "2"](https://right-stick.sub.jp/lr2skinhelp/bug.html#number_align2) ["keta" and "align" combinations for "NUMBER" definitions](https://right-stick.sub.jp/lr2skinhelp/application.html#number_align) [Bargraphs using "NUMBER" definitions](https://right-stick.sub.jp/lr2skinhelp/application.html#number2bargraph) [FC-related forks](https://right-stick.sub.jp/lr2skinhelp/application.html#max_combo)
+Related Links: [Different reference types in specific scenes](https://right-stick.sub.jp/lr2skinhelp/specification.html#dynamic_option) [Reminders when "align" in "num" = "2"](https://right-stick.sub.jp/lr2skinhelp/bug.html#number_align2) ["keta" and "align" combinations for "NUMBER" definitions](https://right-stick.sub.jp/lr2skinhelp/application.html#number_align) [Bargraphs using "NUMBER" definitions](https://right-stick.sub.jp/lr2skinhelp/application.html#number2bargraph) [FC-related forks](https://right-stick.sub.jp/lr2skinhelp/application.html#max_combo)
 
 ### Template
 
@@ -46,17 +46,84 @@ Parameter | Description
 -- | --
 (NULL) | Make it `0`. Useless in sliders.
 gr | Enter the desired value as stated in `#IMAGE`.
-xywh | Same as `#IMAGE`, but please enter the dimensions for **all of the numbers**, `div_x / div_y` will handle the rest.
+xywh | Same as `#IMAGE`, but please enter the dimensions of the **moving part only** for `w` and `h`.<br>The game **will not** scale the part, so the `w` and `h` values should be the same for `#SRC` and `#DST`.<br>for `#DST`, Enter the starting position of the slider for `x` and `y`.
 div_x<br>div_y | Same as `#IMAGE`. Make both `1` if not using.
 cycle | Same as `#IMAGE`. Make it `0` if not using.
-timer | div分割アニメーション（cycle値）の動作開始timerを指定します。利用可能なtimer値はスキン関連ドキュメント内timer.txt参照。
-muki | スライダーの移動方向を指定します。0：上1：右2：下3：左※時間で変化する場合はスタート地点からどちらに進むか、値を変化させる場合は最小値から最大値までの向きです。
-range | スライダーの移動範囲を指定します。変更する値の最大値が決まっている場合はなるべくサイズを合わせた方が正確な動作になります。※書いてて気付きましたが音量調整って0～100までの「101段階」なんですね…綺麗に動かない訳だ…
-type | スライダーの種別を指定します。利用可能な値は右表参照。
-disable | マウスでの値の変更の可否を指定します。0：変更可1：変更不可※値が変更可能なものに限ります。※省略した場合は0扱いになります。
+timer | Trigger for when the element animates.
+muki | Directions for movement of the slider.<br>`0: D-U` `1: L-R` `2: U-D` `3: R-L`
+range | Moving range for the slider. Unit: px.
+type | Determines the slider type.
+disable | Determine whether the mouse can change the slider position.<br>`0: Yes` `1: No`
 
+### Template
 
+```
+//SRC定義,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,muki,range,type
+#SRC_SLIDER,0,0,0,0,0,0,1,1,0,0,0,0,0
+//DST定義,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_SLIDER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_SLIDER,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+```
 
+## #SRC_BARGRAPH
+For bargraphs. Use it if you want to visualise your scores or other data that supports visualisations.
+<img width="833" height="33" alt="image" src="https://github.com/user-attachments/assets/dc792a01-428c-4664-884c-6eeb6e51447b" />
+
+Parameter | Description
+-- | --
+(NULL) | Make it `0`. Useless in bargraphs.
+gr | Enter the desired value as stated in `#IMAGE`.
+xywh | Specify the image when the bargraph is in 100% state.<br>Notice that the game will **scale** the texture rather than cut it off. Pay attention to it if you want to make a stroke for the graph.<br>*Tips: If you want to make a stroke for the bargraph, determine the size of your stroke first, then make a bargraph with plain colour only. Make the stroke one goes to the bottom layer when layering.*<br>*This trick is only usable when you are not making transparent layers.*
+cycle | Same as `#IMAGE`. Make it `0` if not using.
+timer | Trigger for when the element animates.
+type | Determines the bargraph type.
+muki | Directions for movement of the bargraph.<br>`0: R-L` `1: U-D`<br>Make `h` negative if you want the bargraph to move in the opposite direction.
+
+For `#DST`, the `xywh` should be the same as in `#SRC`. Others are the same as `#IMAGE.`
+
+Related Links: [Different reference types in specific scenes](https://right-stick.sub.jp/lr2skinhelp/specification.html#dynamic_option
+
+### Template
+
+```
+//SRC定義,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,type,muki
+#SRC_BARGRAPH,0,0,0,0,0,0,1,1,0,0,0,0
+//DST定義,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op1,op3
+#DST_BARGRAPH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BARGRAPH,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+```
+
+## #SRC_BUTTON
+For buttons or status display, depending on how they are used.
+<img width="961" height="33" alt="image" src="https://github.com/user-attachments/assets/b194e7bf-7b8d-47bb-b1ba-4b25048ae9a4" />
+
+Parameter | Description
+-- | --
+(NULL) | Make it `0`. Useless in buttons.
+gr | Enter the desired value as stated in `#IMAGE`.
+xywh | Write the dimensions for **all of the button states**. Check the corresponding button type inside the reference table for them.
+cycle | Useless. Just `0`. Make multiple definitions and time-based animation if animating from `#SRC`.
+timer | Useless. Just `0`. Use `#ONMOUSE` if you want to animate something when the cursor lands on the button.
+type | Determines the button type.
+click | Determine whether the button state could be changed by clicking.<br>`0: No` `1: Yes`<br>Hit the right half of the button for addition, and the left half of the button for subtraction. Same for next / previous state.
+panel | The button only appears when a specific panel is opened, when `panel` ≠ `0`.<br>The button will only appear when no panels are appearing if `panel` = `-1`.
+plusonly | Set `1` to make the button only do additions or go to the next state, when `-1` does the opposite. Defaults to `0` if omitted.<br>The button still responds to clicking entirely if `plusonly` ≠ `0`.
+
+`#DST` lines are omitted.
+
+Related Links: ["PITCH" in effector buttons](https://right-stick.sub.jp/lr2skinhelp/specification.html#pitch) [ボタン定義の重ね順](https://right-stick.sub.jp/lr2skinhelp/specification.html#double_button) [Other usages of buttons](https://right-stick.sub.jp/lr2skinhelp/application.html#button_other) [Definition forks for battle mode](https://right-stick.sub.jp/lr2skinhelp/application.html#battle_button)
+
+### Template
+
+```
+//SRC定義,(NULL),gr,x,y,w,h,div_x,div_y,cycle,timer,type,click,panel,plusonly
+#SRC_BUTTON,0,0,0,0,0,0,1,1,0,0,0,0,0,0
+//DST定義,(NULL),time,x,y,w,h,acc,a,r,g,b,blend,filter,angle,center,loop,timer,op1,op2,op3
+#DST_BUTTON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0
+#DST_BUTTON,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
+```
+
+## #SRC_ONMOUSE
 
 
 
