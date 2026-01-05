@@ -81,7 +81,7 @@ muki | Directions for movement of the bargraph.<br>`0: R-L` `1: U-D`<br>Make `h`
 
 For `#DST`, the `xywh` should be the same as in `#SRC`. Others are the same as `#IMAGE.`
 
-Related Links: [Different reference types in specific scenes](https://right-stick.sub.jp/lr2skinhelp/specification.html#dynamic_option
+Related Links: [Different reference types in specific scenes](https://right-stick.sub.jp/lr2skinhelp/specification.html#dynamic_option)
 
 ### Template
 
@@ -111,7 +111,7 @@ plusonly | Set `1` to make the button only do additions or go to the next state,
 
 `#DST` lines are omitted.
 
-Related Links: ["PITCH" in effector buttons](https://right-stick.sub.jp/lr2skinhelp/specification.html#pitch) [ボタン定義の重ね順](https://right-stick.sub.jp/lr2skinhelp/specification.html#double_button) [Other usages of buttons](https://right-stick.sub.jp/lr2skinhelp/application.html#button_other) [Definition forks for battle mode](https://right-stick.sub.jp/lr2skinhelp/application.html#battle_button)
+Related Links: ["PITCH" in effector buttons](https://right-stick.sub.jp/lr2skinhelp/specification.html#pitch) [Layering of multiple button definitions](https://right-stick.sub.jp/lr2skinhelp/specification.html#double_button) [Other usages of buttons](https://right-stick.sub.jp/lr2skinhelp/application.html#button_other) [Definition forks for battle mode](https://right-stick.sub.jp/lr2skinhelp/application.html#battle_button)
 
 ### Template
 
