@@ -74,6 +74,7 @@ Parameter | Description
 (NULL) | Make it `0`. Useless in bargraphs.
 gr | Enter the desired value as stated in `#IMAGE`.
 xywh | Specify the image when the bargraph is in 100% state.<br>Notice that the game will **scale** the texture rather than cut it off. Pay attention to it if you want to make a stroke for the graph.<br>*Tips: If you want to make a stroke for the bargraph, determine the size of your stroke first, then make a bargraph with plain colour only. Make the stroke one goes to the bottom layer when layering.*<br>*This trick is only usable when you are not making transparent layers.*
+div_x<br>div_y | Same as `#IMAGE`. Make them `1` if omitting.
 cycle | Same as `#IMAGE`. Make it `0` if not using.
 timer | Trigger for when the element animates.
 type | Determines the bargraph type.
@@ -102,6 +103,7 @@ Parameter | Description
 (NULL) | Make it `0`. Useless in buttons.
 gr | Enter the desired value as stated in `#IMAGE`.
 xywh | Write the dimensions for **all of the button states**. Check the corresponding button type inside the reference table for them.
+div_x<br>div_y | Count the states for the specified button and enter the value. One of the values should be `1`.
 cycle | Useless. Just `0`. Make multiple definitions and time-based animation if animating from `#SRC`.
 timer | Useless. Just `0`. Use `#ONMOUSE` if you want to animate something when the cursor lands on the button.
 type | Determines the button type.
@@ -124,6 +126,21 @@ Related Links: ["PITCH" in effector buttons](https://right-stick.sub.jp/lr2skinh
 ```
 
 ## #SRC_ONMOUSE
+For anything related to mouse-hovering.
+<img width="1025" height="33" alt="image" src="https://github.com/user-attachments/assets/cb00ce09-bfcd-434d-924f-9155d3076d12" />
+
+Parameter | Description
+-- | --
+(NULL) | Make it `0`. Still useless.
+gr | Enter the desired value as stated in `#IMAGE`.
+xywh | Same as `#IMAGE`.
+div_x<br>div_y | Same as `#IMAGE`. Make them `1` if omitting.
+cycle | Same as `#IMAGE`.
+timer | Same as `#IMAGE`.
+panel | panelを指定すると、規定のパネルが出ているときのみ表示されます。またpanel=-1の場合のみ、パネルがすべてオフのときのみ表示となります。
+x2y2w2h2 | 問題はここです。ONMOUSE定義ではこれら4つの値でマウスの判定座標を指定しますが、このx2y2はxyからの相対座標になります。ちなみにx2とy2では負の値も使えます。試してませんがおそらくwhでも出来ると思います。右図は赤の範囲をSRCで切り出す画像全体、緑の範囲をマウス判定座標とした時の各値の関係です。つまり 緑の範囲にマウスカーソルが重なると赤の範囲が表示されます。この時の判定座標は切り出し画像内に無くても問題ありません。（マウス判定のみ画面の反対側で行う、といったことも可能です）表示するパーツがマウス判定座標と同じ位置・サイズであれば、x2y2が0、w2h2はSRCと同じ値で済みますが、サイズが異なる場合の方が多いのがこの定義の面倒くさいところ。x2y2に緑範囲の左上座標点も含めて取ってしまいよく失敗しましたが、x2y2には緑範囲（マウス判定範囲）は含まれません。注意しましょう。
+
+
 
 
 
